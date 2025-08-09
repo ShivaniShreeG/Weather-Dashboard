@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🌤 Weather Dashboard</title>
+
+  <!-- Poppins Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-400 to-blue-700 text-white font-poppins">
+
+  <div class="max-w-xl mx-auto p-4 mt-5">
+
+    <h1 class="text-3xl mb-4 text-center font-semibold">🌤 Weather Dashboard</h1>
+
+    <!-- Search Box -->
+    <div class="flex flex-wrap justify-center gap-3 mb-4">
+      <input
+        id="city-input"
+        type="text"
+        placeholder="Enter city name..."
+        class="flex-grow min-w-[150px] p-2 rounded-lg text-black outline-none"
+      />
+      <button
+        onclick="getWeather()"
+        class="px-4 py-2 rounded-lg bg-white bg-opacity-20 hover:bg-opacity-40 transition"
+      >
+        Search
+      </button>
+      <button
+        id="location-btn"
+        class="px-4 py-2 rounded-lg bg-white bg-opacity-20 hover:bg-opacity-40 transition"
+      >
+        📍 My Location
+      </button>
+    </div>
+
+    <!-- Error Message -->
+    <p id="error-message" class="text-red-500 font-semibold text-center mb-2"></p>
+
+    <!-- Current Weather Card -->
+    <div
+      id="weather-info"
+      class="hidden bg-white bg-opacity-20 backdrop-blur-md rounded-xl p-5 shadow-lg mt-4 text-center"
+    >
+      <h2 id="city-name" class="text-2xl font-bold mb-2"></h2>
+      <img
+        id="weather-icon"
+        src=""
+        alt="Weather Icon"
+        class="mx-auto w-20 h-20 mb-3"
+      />
+      <p id="temperature" class="text-lg mb-1"></p>
+      <p id="feels-like" class="text-lg mb-1"></p>
+      <p id="humidity" class="text-lg mb-1"></p>
+      <p id="wind" class="text-lg mb-1"></p>
+      <p id="description" class="text-lg mb-1"></p>
+      <p id="sunrise" class="text-sm"></p>
+      <p id="sunset" class="text-sm"></p>
+    </div>
+
+    <!-- Forecast Section -->
+    <div class="mt-6">
+      <h2 class="text-xl font-semibold mb-3 text-center">📅 5-Day Forecast</h2>
+      <div
+        id="forecast"
+        class="flex gap-3 overflow-x-auto pb-3"
+      ></div>
+    </div>
+
+    <!-- Loader -->
+    <div
+      id="loader"
+      class="hidden border-4 border-white border-t-transparent rounded-full w-10 h-10 mx-auto mt-5 animate-spin"
+    ></div>
+
+    <!-- Map -->
+    <div
+      id="map"
+      class="mt-6 rounded-lg shadow-lg h-80 w-full"
+    ></div>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+
+</body>
+</html>

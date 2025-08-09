@@ -1,0 +1,12 @@
+/* Custom scrollbar for forecast cards */
+#forecast::-webkit-scrollbar {
+  height: 6px;
+}
+#forecast::-webkit-scrollbar-thumb {
+  background-color: rgba(255 255 255 / 0.5);
+  border-radius: 3px;
+}
+#forecast {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255 255 255 / 0.5) transparent;
+}
